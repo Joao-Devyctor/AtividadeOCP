@@ -1,0 +1,60 @@
+
+public class DbConn {
+    private DbConn (){}
+
+    private static DbConn instance;
+
+    public static DbConn getInstance() {
+        if(instance == null){
+            instance = new DbConn();
+        }
+        return instance;
+    }
+    public void println(String msg){
+        System.out.println(msg);
+    }
+
+}
+
+
+public class Teste1 {
+    public void escreveDB(){
+        DbConn db = DbConn.getInstance();
+        db.println("Gravando DBTeste1");
+    }
+}
+
+package Singleton.DbConn;
+
+public class Teste2 {
+    public void escreveDB(){
+        DbConn db = DbConn.getInstance();
+        db.println("Gravando DBTeste2");
+    }
+}
+
+package Singleton.DbConn;
+
+public class Teste3 {
+    public void escreveDB(){
+        DbConn db = DbConn.getInstance();
+        db.println("Gravando DBTeste3");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        DbConn db = DbConn.getInstance();
+
+        db.println("Gravando DB do Main!");
+
+        Teste1 t1 = new Teste1();
+        Teste2 t2 = new Teste2();
+        Teste3 t3 = new Teste3();
+
+        t1.escreveDB();
+        t2.escreveDB();
+        t3.escreveDB();
+
+    }
+}
